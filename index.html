@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GlobalEdu Marketplace — Project Proposal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-500-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-600-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/latin-700-normal.css">
+<style>
+  :root {
+    --brand: #1e293b;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --success: #059669;
+    --muted: #64748b;
+  }
+  * { font-family: 'Inter', system-ui, sans-serif; }
+  .font-serif-display { font-family: 'Playfair Display', serif; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #fafafa;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+  .grain {
+    background-image: radial-gradient(circle at 1px 1px, rgba(15,23,42,0.04) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .flow-node {
+    transition: all 0.3s ease;
+  }
+  .flow-node:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -12px rgba(79, 70, 229, 0.35);
+  }
+  .module-row {
+    transition: background 0.2s ease;
+  }
+  .module-row:hover {
+    background: #f8fafc;
+  }
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+  .stat-card {
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+  }
+  .stat-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .mockup {
+    box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.25), 0 18px 36px -18px rgba(15, 23, 42, 0.3);
+  }
+  .timeline-dot {
+    box-shadow: 0 0 0 4px #eef2ff;
+  }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: white; }
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #cbd5e1, transparent);
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- NAVIGATION -->
+<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 no-print">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="font-semibold text-slate-900 leading-tight">GlobalEdu</div>
+        <div class="text-xs text-slate-500 leading-tight">Marketplace Proposal</div>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm text-slate-600">
+      <a href="#overview" class="nav-link hover:text-slate-900">Overview</a>
+      <a href="#flow" class="nav-link hover:text-slate-900">System Flow</a>
+      <a href="#stack" class="nav-link hover:text-slate-900">Tech Stack</a>
+      <a href="#modules" class="nav-link hover:text-slate-900">Modules</a>
+      <a href="#budget" class="nav-link hover:text-slate-900">Investment</a>
+    </div>
+    <a href="#budget" class="hidden md:inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800 transition">
+      View Budget
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative overflow-hidden grain">
+  <div class="max-w-7xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+    <div class="max-w-4xl">
+      <div class="badge bg-indigo-50 text-indigo-700 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+        Project Proposal · November 2026
+      </div>
+      <h1 class="font-serif-display text-5xl md:text-7xl font-bold text-slate-900 leading-[1.05] tracking-tight">
+        A marketplace for <span class="text-indigo-600">study abroad</span> & scholarship services.
+      </h1>
+      <p class="mt-6 text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl">
+        A professional web platform connecting students with verified advisors for SOP writing, scholarship applications, IELTS preparation, and career guidance — built with a secure, scalable, and modern technology stack.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#flow" class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 transition">
+          Explore System
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </a>
+        <a href="#modules" class="inline-flex items-center gap-2 px-6 py-3 bg-white border border-slate-200 text-slate-900 font-medium rounded-lg hover:border-slate-300 transition">
+          View 12 Modules
+        </a>
+      </div>
+
+      <!-- Key stats -->
+      <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="stat-card rounded-xl p-5 bg-white">
+          <div class="text-3xl font-bold text-slate-900">12</div>
+          <div class="text-sm text-slate-500 mt-1">Core Modules</div>
+        </div>
+        <div class="stat-card rounded-xl p-5 bg-white">
+          <div class="text-3xl font-bold text-slate-900">3</div>
+          <div class="text-sm text-slate-500 mt-1">User Roles</div>
+        </div>
+        <div class="stat-card rounded-xl p-5 bg-white">
+          <div class="text-3xl font-bold text-slate-900">8<span class="text-lg text-slate-400">wks</span></div>
+          <div class="text-sm text-slate-500 mt-1">Delivery Timeline</div>
+        </div>
+        <div class="stat-card rounded-xl p-5 bg-white">
+          <div class="text-3xl font-bold text-indigo-600">240K</div>
+          <div class="text-sm text-slate-500 mt-1">Total Investment (PKR)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview" class="py-20 md:py-28 bg-white border-y border-slate-200">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-12 gap-12 fade-in">
+      <div class="md:col-span-4">
+        <div class="text-xs font-semibold tracking-widest text-indigo-600 uppercase">01 — Overview</div>
+        <h2 class="mt-3 font-serif-display text-4xl font-bold text-slate-900 leading-tight">Project Vision</h2>
+      </div>
+      <div class="md:col-span-8 space-y-6 text-slate-600 leading-relaxed">
+        <p class="text-lg">
+          <strong class="text-slate-900">GlobalEdu</strong> is a curated marketplace where students discover, book, and pay verified advisors for study-abroad and scholarship-related services. The platform bridges the gap between ambitious students and experienced mentors — offering everything from IELTS coaching to Finland admission support.
+        </p>
+        <p>
+          The system supports both <strong class="text-slate-900">fixed cohort batches</strong> (e.g., "Spoken English — Batch 1, starting Dec 10") and <strong class="text-slate-900">1-on-1 advisor services</strong> (SOP writing, career calls). Advisors set their own packages, schedules, and pricing. Students browse, compare, and enroll with confidence.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4 pt-4">
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center mb-3 shadow-sm">
+              <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div class="font-semibold text-slate-900">Verified Advisors</div>
+            <p class="text-sm text-slate-500 mt-1">Admin-approved profiles with credentials and reviews.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center mb-3 shadow-sm">
+              <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="font-semibold text-slate-900">Secure Payments</div>
+            <p class="text-sm text-slate-500 mt-1">Escrow-style ledger with 15% platform commission.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center mb-3 shadow-sm">
+              <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            </div>
+            <div class="font-semibold text-slate-900">Dual Notifications</div>
+            <p class="text-sm text-slate-500 mt-1">Email + in-app alerts for every important event.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center mb-3 shadow-sm">
+              <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <div class="font-semibold text-slate-900">Admin Control</div>
+            <p class="text-sm text-slate-500 mt-1">Full oversight of users, orders, listings & payouts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USER ROLES -->
+<section class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto fade-in">
+      <div class="text-xs font-semibold tracking-widest text-indigo-600 uppercase">02 — User Roles</div>
+      <h2 class="mt-3 font-serif-display text-4xl font-bold text-slate-900">Three roles. One unified experience.</h2>
+      <p class="mt-4 text-slate-600">Each role has a tailored dashboard, permissions, and workflow designed for clarity and speed.</p>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-6 fade-in">
+      <!-- Student -->
+      <div class="rounded-2xl bg-white border border-slate-200 p-7 hover:shadow-lg transition">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-11 h-11 rounded-xl bg-indigo-50 flex items-center justify-center">
+            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-slate-900">Student</div>
+            <div class="text-xs text-slate-500">Buyer</div>
+          </div>
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-600">
+          <li class="flex gap-2"><span class="text-indigo-600 mt-0.5">✓</span>Register & manage profile</li>
+          <li class="flex gap-2"><span class="text-indigo-600 mt-0.5">✓</span>Browse & filter advisors</li>
+          <li class="flex gap-2"><span class="text-indigo-600 mt-0.5">✓</span>Enroll in batches or book 1-on-1</li>
+          <li class="flex gap-2"><span class="text-indigo-600 mt-0.5">✓</span>Pay securely via integrated gateway</li>
+          <li class="flex gap-2"><span class="text-indigo-600 mt-0.5">✓</span>Track order status & receive notifications</li>
+          <li class="flex gap-2"><span class="text-indigo-600 mt-0.5">✓</span>Leave ratings & reviews</li>
+        </ul>
+      </div>
+
+      <!-- Advisor -->
+      <div class="rounded-2xl bg-white border border-slate-200 p-7 hover:shadow-lg transition">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-slate-900">Advisor</div>
+            <div class="text-xs text-slate-500">Seller / Instructor</div>
+          </div>
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-600">
+          <li class="flex gap-2"><span class="text-emerald-600 mt-0.5">✓</span>Create verified professional profile</li>
+          <li class="flex gap-2"><span class="text-emerald-600 mt-0.5">✓</span>Publish batches & 1-on-1 services</li>
+          <li class="flex gap-2"><span class="text-emerald-600 mt-0.5">✓</span>Set Basic / Standard / Premium tiers</li>
+          <li class="flex gap-2"><span class="text-emerald-600 mt-0.5">✓</span>Manage incoming enrollments</li>
+          <li class="flex gap-2"><span class="text-emerald-600 mt-0.5">✓</span>Track earnings, commission & payouts</li>
+          <li class="flex gap-2"><span class="text-emerald-600 mt-0.5">✓</span>View ratings & performance metrics</li>
+        </ul>
+      </div>
+
+      <!-- Admin -->
+      <div class="rounded-2xl bg-white border border-slate-200 p-7 hover:shadow-lg transition">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-11 h-11 rounded-xl bg-rose-50 flex items-center justify-center">
+            <svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold text-slate-900">Admin</div>
+            <div class="text-xs text-slate-500">Platform Operator</div>
+          </div>
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-600">
+          <li class="flex gap-2"><span class="text-rose-600 mt-0.5">✓</span>Approve & verify advisors</li>
+          <li class="flex gap-2"><span class="text-rose-600 mt-0.5">✓</span>Manage listings, batches & categories</li>
+          <li class="flex gap-2"><span class="text-rose-600 mt-0.5">✓</span>Monitor orders, disputes & refunds</li>
+          <li class="flex gap-2"><span class="text-rose-600 mt-0.5">✓</span>Configure platform commission (15%)</li>
+          <li class="flex gap-2"><span class="text-rose-600 mt-0.5">✓</span>Oversee payouts & financial reports</li>
+          <li class="flex gap-2"><span class="text-rose-600 mt-0.5">✓</span>Moderate reviews & notifications</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM FLOW / DEMO -->
+<section id="flow" class="py-20 md:py-28 bg-slate-900 text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 32px 32px;"></div>
+  <div class="max-w-7xl mx-auto px-6 relative">
+    <div class="text-center max-w-2xl mx-auto fade-in">
+      <div class="text-xs font-semibold tracking-widest text-indigo-400 uppercase">03 — System Flow</div>
+      <h2 class="mt-3 font-serif-display text-4xl font-bold">How the platform works.</h2>
+      <p class="mt-4 text-slate-400">A step-by-step journey from discovery to delivery — designed to be frictionless for students and transparent for advisors.</p>
+    </div>
+
+    <!-- FLOW DIAGRAM -->
+    <div class="mt-16 fade-in">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-2">
+        <!-- Step 1 -->
+        <div class="flow-node relative rounded-xl bg-slate-800/60 border border-slate-700 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="text-xs font-semibold text-indigo-400">STEP 01</div>
+            <div class="w-7 h-7 rounded-full bg-indigo-600/20 text-indigo-400 text-xs font-bold flex items-center justify-center">1</div>
+          </div>
+          <div class="font-semibold text-white mb-1">Discover</div>
+          <p class="text-xs text-slate-400 leading-relaxed">Student browses advisors, filters by category (IELTS, Web Dev, Study in Finland), compares ratings & packages.</p>
+        </div>
+        <!-- Arrow -->
+        <div class="hidden md:flex items-center justify-center text-slate-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </div>
+        <!-- Step 2 -->
+        <div class="flow-node relative rounded-xl bg-slate-800/60 border border-slate-700 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="text-xs font-semibold text-indigo-400">STEP 02</div>
+            <div class="w-7 h-7 rounded-full bg-indigo-600/20 text-indigo-400 text-xs font-bold flex items-center justify-center">2</div>
+          </div>
+          <div class="font-semibold text-white mb-1">Book</div>
+          <p class="text-xs text-slate-400 leading-relaxed">Student selects a batch or 1-on-1 slot, submits requirements, and confirms the order.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-2 mt-4">
+        <!-- Step 3 -->
+        <div class="flow-node relative rounded-xl bg-slate-800/60 border border-slate-700 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="text-xs font-semibold text-indigo-400">STEP 03</div>
+            <div class="w-7 h-7 rounded-full bg-indigo-600/20 text-indigo-400 text-xs font-bold flex items-center justify-center">3</div>
+          </div>
+          <div class="font-semibold text-white mb-1">Pay Securely</div>
+          <p class="text-xs text-slate-400 leading-relaxed">Funds are held in escrow via integrated gateway. Platform commission (15%) is recorded automatically.</p>
+        </div>
+        <div class="hidden md:flex items-center justify-center text-slate-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </div>
+        <!-- Step 4 -->
+        <div class="flow-node relative rounded-xl bg-slate-800/60 border border-slate-700 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="text-xs font-semibold text-indigo-400">STEP 04</div>
+            <div class="w-7 h-7 rounded-full bg-indigo-600/20 text-indigo-400 text-xs font-bold flex items-center justify-center">4</div>
+          </div>
+          <div class="font-semibold text-white mb-1">Deliver</div>
+          <p class="text-xs text-slate-400 leading-relaxed">Advisor delivers the service within the agreed timeline. Student tracks status in real time.</p>
+        </div>
+        <div class="hidden md:flex items-center justify-center text-slate-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </div>
+        <!-- Step 5 -->
+        <div class="flow-node relative rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 border border-indigo-500 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="text-xs font-semibold text-indigo-200">STEP 05</div>
+            <div class="w-7 h-7 rounded-full bg-white/20 text-white text-xs font-bold flex items-center justify-center">5</div>
+          </div>
+          <div class="font-semibold text-white mb-1">Complete & Payout</div>
+          <p class="text-xs text-indigo-100 leading-relaxed">Student accepts delivery, leaves a review. Advisor receives payout minus commission.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO MOCKUPS -->
+    <div class="mt-20 fade-in">
+      <div class="text-center mb-10">
+        <div class="text-xs font-semibold tracking-widest text-indigo-400 uppercase">Live Demo Preview</div>
+        <h3 class="mt-2 text-2xl font-bold">What the interface looks like.</h3>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Mockup 1: Student Dashboard -->
+        <div class="mockup rounded-2xl bg-white text-slate-900 overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex items-center gap-2">
+            <div class="flex gap-1.5">
+              <div class="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+            </div>
+            <div class="ml-3 text-xs text-slate-500 font-mono">globaledu.com/dashboard</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <div class="text-xs text-slate-500">Welcome back,</div>
+                <div class="font-semibold text-slate-900">Ahmed R.</div>
+              </div>
+              <div class="relative">
+                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <div class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-rose-500"></div>
+              </div>
+            </div>
+
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Active Orders</div>
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-lg border border-slate-200 hover:border-indigo-300 transition">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="font-medium text-sm text-slate-900">IELTS Batch 2 — Tayyab</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Mon–Thu · 21:00 PST · 1 month</div>
+                  </div>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Active</span>
+                </div>
+                <div class="mt-2 h-1 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full w-3/5 bg-indigo-500 rounded-full"></div>
+                </div>
+              </div>
+              <div class="p-3 rounded-lg border border-slate-200">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="font-medium text-sm text-slate-900">SOP Review — Suresh</div>
+                    <div class="text-xs text-slate-500 mt-0.5">1-on-1 · Delivery in 3 days</div>
+                  </div>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">In Review</span>
+                </div>
+                <div class="mt-2 h-1 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full w-2/5 bg-amber-500 rounded-full"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 p-3 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center gap-3">
+              <svg class="w-5 h-5 text-indigo-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div class="text-xs text-indigo-900"><strong>New:</strong> Tayyab posted a new batch — "Study in Finland". <a href="#" class="underline">View →</a></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mockup 2: Advisor Listing -->
+        <div class="mockup rounded-2xl bg-white text-slate-900 overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex items-center gap-2">
+            <div class="flex gap-1.5">
+              <div class="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+            </div>
+            <div class="ml-3 text-xs text-slate-500 font-mono">globaledu.com/advisor/tayyab</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">T</div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2">
+                  <div class="font-semibold text-slate-900">Tayyab A.</div>
+                  <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 flex items-center gap-1">
+                    <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    Verified
+                  </span>
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">Study Abroad Consultant · 4.9 ★ (127 reviews)</div>
+                <div class="text-xs text-slate-500">Finland · UK · Canada Admissions</div>
+              </div>
+            </div>
+
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Available Batches</div>
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-lg border border-slate-200">
+                <div class="flex items-center justify-between">
+                  <div class="font-medium text-sm">Study in Finland — Batch 3</div>
+                  <div class="text-sm font-bold text-slate-900">PKR 50,000</div>
+                </div>
+                <div class="text-xs text-slate-500 mt-1">Fri · Online · 21:00 PST · 1 month · Dec 7 – Jan 7</div>
+                <button class="mt-2 w-full py-1.5 text-xs font-semibold bg-slate-900 text-white rounded-md hover:bg-slate-800">Enroll Now</button>
+              </div>
+              <div class="p-3 rounded-lg border border-slate-200">
+                <div class="flex items-center justify-between">
+                  <div class="font-medium text-sm">1-on-1 Consultation</div>
+                  <div class="text-sm font-bold text-slate-900">PKR 3,000<span class="text-xs text-slate-400 font-normal">/hr</span></div>
+                </div>
+                <div class="text-xs text-slate-500 mt-1">Book a Zoom slot · Available next 3 days</div>
+                <button class="mt-2 w-full py-1.5 text-xs font-semibold bg-white border border-slate-300 text-slate-900 rounded-md hover:bg-slate-50">Book Slot</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack" class="py-20 md:py-28 bg-white border-y border-slate-200">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-12 gap-12 fade-in">
+      <div class="md:col-span-4">
+        <div class="text-xs font-semibold tracking-widest text-indigo-600 uppercase">04 — Technology</div>
+        <h2 class="mt-3 font-serif-display text-4xl font-bold text-slate-900 leading-tight">Built on a proven, scalable stack.</h2>
+        <p class="mt-4 text-slate-600">Every technology chosen for reliability, security, and long-term maintainability — not hype.</p>
+      </div>
+      <div class="md:col-span-8">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-xl border border-slate-200 hover:border-indigo-300 transition">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm">N</div>
+              <div>
+                <div class="font-semibold text-slate-900">Next.js</div>
+                <div class="text-xs text-slate-500">Frontend Framework</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600">React-based framework with server-side rendering for SEO, speed, and a smooth user experience.</p>
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200 hover:border-indigo-300 transition">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-lg bg-amber-500 text-white flex items-center justify-center font-bold text-sm">Py</div>
+              <div>
+                <div class="font-semibold text-slate-900">Python · Django</div>
+                <div class="text-xs text-slate-500">Backend Framework</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600">Enterprise-grade backend with built-in admin panel, security features, and robust ORM.</p>
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200 hover:border-indigo-300 transition">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-lg bg-sky-600 text-white flex items-center justify-center font-bold text-sm">PG</div>
+              <div>
+                <div class="font-semibold text-slate-900">PostgreSQL</div>
+                <div class="text-xs text-slate-500">Database</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600">ACID-compliant relational database — mandatory for financial ledgers and transaction integrity.</p>
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200 hover:border-indigo-300 transition">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-lg bg-rose-600 text-white flex items-center justify-center font-bold text-sm">R</div>
+              <div>
+                <div class="font-semibold text-slate-900">Redis</div>
+                <div class="text-xs text-slate-500">Cache & Queues</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600">Powers background jobs (emails, notifications) and session caching for fast response times.</p>
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200 hover:border-indigo-300 transition">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">S</div>
+              <div>
+                <div class="font-semibold text-slate-900">Stripe / Safepay</div>
+                <div class="text-xs text-slate-500">Payment Gateway</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600">Secure payment processing with webhook verification and escrow-style ledger logic.</p>
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200 hover:border-indigo-300 transition">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-lg bg-orange-500 text-white flex items-center justify-center font-bold text-sm">AWS</div>
+              <div>
+                <div class="font-semibold text-slate-900">AWS S3 / R2</div>
+                <div class="text-xs text-slate-500">File Storage</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600">Secure, scalable object storage for brochures, documents, and user-uploaded files.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 p-5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="text-sm text-slate-700">
+              <strong class="text-slate-900">Hosting:</strong> Frontend on <strong>Vercel</strong> (free tier, global CDN). Backend + Database on a <strong>DigitalOcean</strong> or <strong>AWS EC2</strong> droplet (~$15–20/month operational cost).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="modules" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto fade-in">
+      <div class="text-xs font-semibold tracking-widest text-indigo-600 uppercase">05 — Modules</div>
+      <h2 class="mt-3 font-serif-display text-4xl font-bold text-slate-900">12 modules. Fully scoped.</h2>
+      <p class="mt-4 text-slate-600">Every module has a clear deliverable. No ambiguity. No scope creep. Each priced at <strong class="text-slate-900">PKR 20,000</strong>.</p>
+    </div>
+
+    <div class="mt-14 fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <div class="grid grid-cols-12 gap-4 px-6 py-4 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <div class="col-span-1">#</div>
+          <div class="col-span-4">Module</div>
+          <div class="col-span-5 hidden md:block">Deliverables</div>
+          <div class="col-span-2 text-right">Budget (PKR)</div>
+        </div>
+
+        <div class="divide-y divide-slate-100">
+          <!-- Module rows -->
+          <div class="module-row grid grid-cols-12 gap-4 px-6 py-5 items-center">
+            <div class="col-span-1 text-sm font-bold text-indigo-600">01</div>
+            <div class="col-span-4">
+              <div class="font-semibold text-slate-900 text-sm">Auth & RBAC</div>
+              <div class="text-xs text-slate-500 md:hidden">Login, signup, roles, password reset</div>
+            </div>
+            <div class="col-span-5 hidden md:block text-sm text-slate-600">Secure JWT auth, signup/login, role-based access (Student, Advisor, Admin), password reset flow.</div>
+            <div class="col-span-2 text-right font-semibold text-slate-900 text-sm">20,000</div>
+          </div>
+
+          <div class="module-row grid grid-cols-12 gap-4 px-6 py-5 items-center">
+            <div class="col-span-1 text-sm font-bold text-indigo-600">02</div>
+            <div class="col-span-4">
+              <div class="font-semibold text-slate-900 text-sm">User Profiles & KYC</div>
+              <div class="text-xs text-slate-500 md:hidden">Profile creation, document upload</div>
+            </div>
+            <div class="col-span-5 hidden md:block text-sm text-slate-600">Profile editing UI, advisor verification workflow, document upload with secure storage.</div>
+            <div class="col-span-2 text-right font-semibold text-slate-900 text-sm">20,000</div>
+          </div>
+
+          <div class="module-row grid grid-cols-12 gap-4 px-6 py-5 items-center">
+            <div class="col-span-1 text-sm font-bold text-indigo-600">03</div>
+            <div class="col-span-4">
+              <div class="font-semibold text-slate-900 text-sm">Advisor Directory & SEO</div>
+              <div class="text-xs text-slate-500 md:hidden">Public listings, search, filters</div>
+            </div>
+            <div class="col-span-5 hidden md:block text-sm text-slate-600">SSR public pages, search & filter by category, SEO meta tags, public advisor profiles.</div>
+            <div class="col-span-2 text-right font-semibold text-slate-900 text-sm">20,000</div>
+          </div>
+
+          <div class="module-row grid grid-cols-12 gap-4 px-6 py-5 items-center">
+            <div class="col-span-1 text-sm font-bold text-indigo-600">04</div>
+            <div class="col-span-4">
+              <div class="font-semibold text-slate-900 text-sm">Batch & Service Management</div>
+              <div class="text-xs text-slate-500 md:hidden">Create batches, set pricing</div>
+            </div>
+            <div class="col-span-5 hidden md:block text-sm text-slate-600">Advisor UI to create fixed batches & 1-on-1 services with pricing, schedule, and capacity.</div>
+            <div class="col-span-2 text-right font-semibold text-slate-900 text-sm">20,000</div>
+          </div>
+
+          <div class="module-row grid grid-cols-12 gap-4 px-6 py-5 items-center">
+            <div class="col-span-1 text-sm font-bold text-indigo-600">05</div>
+            <div class="col-span-4">
+              <div class="font-semibold text-slate-900 text-sm">Booking & Lead Engine</div>
+              <div class="text-xs text-slate-500 md:hidden">Enroll, book slots, WhatsApp</div>
+            </div>
+            <div class="col-span-5 hidden md:block text-sm text-slate-600">Enrollment flow, 1-on-1 slot booking, WhatsApp link generation with pre-filled messages.</div>
+            <div class="col-span-2 text-right font-semibold text-slate-900 text-sm">20,000</div>
+          </div>
+
+          <div class="module-row grid grid-cols-12 gap-4 px-6 py-5 items-center">
+            <div class="col-span-1 text-sm font-bold text-indigo-600">06</div>
+            <div class="col-span-4">
+              <div class="font-semibold text-slate-900 text-sm">Payments & Ledger</div>
+              <div class="text-xs text-slate-500 md:hidden">Stripe/Safepay, escrow, commission</div>
+            </div>
+            <div class="col-span-5 hidden md:block text-sm text-slate-600">Payment gateway integration, immutable transaction ledger, webhook verification, 15% commission logic.</div>
+            <div class="col-span-2 text-right font-semibold text-slate-900 text-sm">20,000</div>
+          </div>
+
+          <div class="module-row grid grid-cols-12 gap-4 px-6 py-5 items-center">
+            <div class="col-span-1 text-sm font-bold text-indigo-600">07</div>
+            <div class="col-span-4">
+              <div class="font-semibold text-slate-900 text-sm">Order Tracking & Status</div>
+              <div class="text-xs text-slate-500 md:hidden">Status dashboard, revisions</div>
+            </div>
+            <div class="col-span-5 hidden md:block text-sm text-slate-600">Student/advisor dashboards for order status (Pending, Paid, Active, Completed), revision handling.</div>
+            <div class="col-span-2 text-right font-semibold text-slate-900 text-sm">20,000</div>
+          </div>
+
+          <div class="module-row grid grid-cols-12 gap-4 px-6 py-5 items-center">
+            <div class="col-span-1 text-sm font-bold text-indigo-600">08</div>
+            <div class="col-span-4">
+              <div class="font-semibold text-slate-900 text-sm">Notification Engine</div>
+              <div class="text-xs text-slate-500 md:hidden">Email + in-app notifications</div>
+            </div>
+            <div class="col-span-5 hidden md:block text-sm text-slate-600">Email via Celery + Resend/SendGrid, in-app notifications with bell icon & polling for unread counts.</div>
+            <div class="col-span-2 text-right font-semibold text-slate-900 text-sm">20,000</div>
+          </div>
+
+          <div class="module-row grid grid-cols-12 gap-4 px-6 py-5 items-center">
+            <div class="col-span-1 text-sm font-bold text-indigo-600">09</div>
+            <div class="col-span-4">
+              <div class="font-semibold text-slate-900 text-sm">Reviews & Ratings</div>
+              <div class="text-xs text-slate-500 md:hidden">Post-completion reviews</div>
+            </div>
+            <div class="col-span-5 hidden md:block text-sm text-slate-600">1–5 star rating with text review, restricted to completed orders only, displayed on public profiles.</div>
+            <div class="col-span-2 text-right font-semibold text-slate-900 text-sm">20,000</div>
+          </div>
+
+          <div class="module-row grid grid-cols-12 gap-4 px-6 py-5 items-center">
+            <div class="col-span-1 text-sm font-bold text-indigo-600">10</div>
+            <div class="col-span-4">
+              <div class="font-semibold text-slate-900 text-sm">Admin Dashboard</div>
+              <div class="text-xs text-slate-500 md:hidden">Metrics, oversight panel</div>
+            </div>
+            <div class="col-span-5 hidden md:block text-sm text-slate-600">Custom Next.js dashboard for high-level metrics. Deep management via Django built-in admin.</div>
+            <div class="col-span-2 text-right font-semibold text-slate-900 text-sm">20,000</div>
+          </div>
+
+          <div class="module-row grid grid-cols-12 gap-4 px-6 py-5 items-center">
+            <div class="col-span-1 text-sm font-bold text-indigo-600">11</div>
+            <div class="col-span-4">
+              <div class="font-semibold text-slate-900 text-sm">DevOps & Deployment</div>
+              <div class="text-xs text-slate-500 md:hidden">Docker, Vercel, CI/CD</div>
+            </div>
+            <div class="col-span-5 hidden md:block text-sm text-slate-600">Dockerized backend, Postgres setup, Vercel frontend, GitHub Actions CI/CD, production deployment.</div>
+            <div class="col-span-2 text-right font-semibold text-slate-900 text-sm">20,000</div>
+          </div>
+
+          <div class="module-row grid grid-cols-12 gap-4 px-6 py-5 items-center">
+            <div class="col-span-1 text-sm font-bold text-indigo-600">12</div>
+            <div class="col-span-4">
+              <div class="font-semibold text-slate-900 text-sm">QA, Security & Handover</div>
+              <div class="text-xs text-slate-500 md:hidden">Testing, docs, training</div>
+            </div>
+            <div class="col-span-5 hidden md:block text-sm text-slate-600">End-to-end testing, security audit (IDOR, SQLi), technical documentation, 1-hour admin training.</div>
+            <div class="col-span-2 text-right font-semibold text-slate-900 text-sm">20,000</div>
+          </div>
+        </div>
+
+        <!-- Total -->
+        <div class="grid grid-cols-12 gap-4 px-6 py-5 bg-slate-900 text-white items-center">
+          <div class="col-span-1"></div>
+          <div class="col-span-4 font-semibold">Total Investment</div>
+          <div class="col-span-5 hidden md:block text-sm text-slate-400">12 modules · 8 weeks delivery · Full source code & documentation included</div>
+          <div class="col-span-2 text-right text-xl font-bold">PKR 240,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="py-20 md:py-28 bg-white border-y border-slate-200">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-12 gap-12 fade-in">
+      <div class="md:col-span-4">
+        <div class="text-xs font-semibold tracking-widest text-indigo-600 uppercase">06 — Timeline</div>
+        <h2 class="mt-3 font-serif-display text-4xl font-bold text-slate-900 leading-tight">8 weeks to launch.</h2>
+        <p class="mt-4 text-slate-600">A realistic, phased delivery plan. Each week has a clear milestone and review checkpoint.</p>
+      </div>
+      <div class="md:col-span-8">
+        <div class="relative">
+          <div class="absolute left-[11px] top-2 bottom-2 w-px bg-slate-200"></div>
+          <div class="space-y-6">
+            <div class="relative pl-10">
+              <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-indigo-600 timeline-dot flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-white"></div>
+              </div>
+              <div class="text-xs font-semibold text-indigo-600">WEEK 1</div>
+              <div class="font-semibold text-slate-900 mt-1">Foundation</div>
+              <div class="text-sm text-slate-600 mt-1">Database schema, API contracts, auth & RBAC (Module 1).</div>
+            </div>
+            <div class="relative pl-10">
+              <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-indigo-600 timeline-dot flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-white"></div>
+              </div>
+              <div class="text-xs font-semibold text-indigo-600">WEEK 2–3</div>
+              <div class="font-semibold text-slate-900 mt-1">Profiles & Directory</div>
+              <div class="text-sm text-slate-600 mt-1">User profiles, KYC, advisor directory, SEO pages (Modules 2, 3).</div>
+            </div>
+            <div class="relative pl-10">
+              <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-indigo-600 timeline-dot flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-white"></div>
+              </div>
+              <div class="text-xs font-semibold text-indigo-600">WEEK 4–5</div>
+              <div class="font-semibold text-slate-900 mt-1">Core Transactions</div>
+              <div class="text-sm text-slate-600 mt-1">Batch management, booking engine, order tracking (Modules 4, 5, 7).</div>
+            </div>
+            <div class="relative pl-10">
+              <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-indigo-600 timeline-dot flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-white"></div>
+              </div>
+              <div class="text-xs font-semibold text-indigo-600">WEEK 6</div>
+              <div class="font-semibold text-slate-900 mt-1">Payments & Notifications</div>
+              <div class="text-sm text-slate-600 mt-1">Payment gateway, ledger, email + in-app notifications (Modules 6, 8).</div>
+            </div>
+            <div class="relative pl-10">
+              <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-indigo-600 timeline-dot flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-white"></div>
+              </div>
+              <div class="text-xs font-semibold text-indigo-600">WEEK 7</div>
+              <div class="font-semibold text-slate-900 mt-1">Admin & Reviews</div>
+              <div class="text-sm text-slate-600 mt-1">Admin dashboard, reviews system (Modules 9, 10).</div>
+            </div>
+            <div class="relative pl-10">
+              <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-emerald-600 timeline-dot flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-white"></div>
+              </div>
+              <div class="text-xs font-semibold text-emerald-600">WEEK 8</div>
+              <div class="font-semibold text-slate-900 mt-1">Launch</div>
+              <div class="text-sm text-slate-600 mt-1">DevOps, QA, security audit, documentation & handover (Modules 11, 12).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET SUMMARY -->
+<section id="budget" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="fade-in">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white p-8 md:p-14 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="relative">
+          <div class="text-xs font-semibold tracking-widest text-indigo-300 uppercase">07 — Investment Summary</div>
+          <h2 class="mt-3 font-serif-display text-4xl md:text-5xl font-bold max-w-2xl leading-tight">Total project investment.</h2>
+          <p class="mt-4 text-slate-300 max-w-2xl">A transparent, fixed-price engagement. No hidden costs. No surprise invoices. Every module is paid only after delivery and approval.</p>
+
+          <div class="mt-10 grid md:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur">
+              <div class="text-sm text-slate-400">Development</div>
+              <div class="mt-2 text-3xl font-bold">PKR 240,000</div>
+              <div class="text-xs text-slate-400 mt-1">12 modules × PKR 20,000</div>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur">
+              <div class="text-sm text-slate-400">Monthly Hosting</div>
+              <div class="mt-2 text-3xl font-bold">~PKR 5,500</div>
+              <div class="text-xs text-slate-400 mt-1">VPS + domain (ongoing)</div>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur">
+              <div class="text-sm text-slate-400">Delivery</div>
+              <div class="mt-2 text-3xl font-bold">8 Weeks</div>
+              <div class="text-xs text-slate-400 mt-1">Full source code included</div>
+            </div>
+          </div>
+
+          <div class="mt-10 grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <div class="text-slate-300"><strong class="text-white">Full source code</strong> ownership transferred on final payment.</div>
+            </div>
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <div class="text-slate-300"><strong class="text-white">Technical documentation</strong> for future developers.</div>
+            </div>
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <div class="text-slate-300"><strong class="text-white">1-hour training</strong> on the admin dashboard.</div>
+            </div>
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <div class="text-slate-300"><strong class="text-white">30-day bug support</strong> after launch.</div>
+            </div>
+          </div>
+
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-slate-900 font-semibold rounded-lg hover:bg-slate-100 transition">
+              Approve Proposal
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-white/10 border border-white/20 text-white font-semibold rounded-lg hover:bg-white/20 transition">
+              Download PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 border-t border-slate-200 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-semibold text-slate-900">GlobalEdu Marketplace</div>
+          <div class="text-xs text-slate-500">Project Proposal · November 2026</div>
+        </div>
+      </div>
+      <div class="text-sm text-slate-500">
+        Prepared with care · Confidential
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
